@@ -103,7 +103,6 @@
         </div>
       </article>
 
-      <!-- (duplique mais cards quando quiser) -->
     </div>
 
     <div class="gmz-pagination">

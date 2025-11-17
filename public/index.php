@@ -1,4 +1,4 @@
-<?php /* Página principal */ ?>
+<?php  ?>
 <!doctype html>
 <html lang="pt">
 <?php include __DIR__ . '/inc/head.php'; ?>
@@ -6,10 +6,9 @@
 
 <?php include __DIR__ . '/inc/header.php'; ?>
 
-<!-- HERO (vídeo local) -->
+<!-- HERO  -->
 <section class="hero">
-  <!-- COLOCA O TEU VÍDEO EM /assets/video/banner.mp4 -->
-  <!-- Podes trocar o nome do ficheiro aqui em "src" -->
+
   <video class="hero-video" src="/assets/video/banner.mp4" autoplay muted loop playsinline></video>
 
   <div class="content">
@@ -36,13 +35,13 @@
   </div>
 </section>
 
-<!-- DESTINOS POPULARES (imagens locais) -->
+<!-- DESTINOS POPULARES  -->
 <section class="section" id="destinos">
   <div class="container">
     <h2>Destinos populares</h2>
     <div class="swiper gmz-swiper">
       <div class="swiper-wrapper">
-        <!-- COLOCA AS TUAS IMAGENS EM /assets/img/destinos/ (podes manter estes nomes) -->
+        
         <div class="swiper-slide"><img loading="lazy" src="/assets/img/destinos/ponta-do-ouro.jpg" alt="Ponta do Ouro"></div>
         <div class="swiper-slide"><img loading="lazy" src="/assets/img/destinos/inhaca.jpg" alt="Ilha da Inhaca"></div>
         <div class="swiper-slide"><img loading="lazy" src="/assets/img/destinos/bazaruto.jpg" alt="Bazaruto"></div>
@@ -109,7 +108,7 @@
     <div class="modal-body">
       <div class="details">
         <div>
-          <!-- GALERIA (usa só as TUAS fotos) -->
+          <!-- GALERIA -->
           <div class="swiper gallery" id="gallery">
             <div class="swiper-wrapper" id="gallerySlides"></div>
             <div class="swiper-pagination"></div>
@@ -132,10 +131,10 @@
             <ul id="dIncluded" style="margin:0;padding-left:18px"></ul>
           </div>
 
-          <!-- PACOTES & PREÇOS (tipo Booking) -->
+          <!-- PACOTES & PRECOS ( Booking) -->
           <div class="info-card" style="margin-top:12px">
             <h4><i class="ri-price-tag-3-line"></i> Pacotes & preços</h4>
-            <div id="dPackages" class="pk-wrap"><!-- tabela gerada via JS --></div>
+            <div id="dPackages" class="pk-wrap">div>
           </div>
         </div>
 

@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
 .nav a{margin-left:18px;color:#0f172a}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--ring);background:#f0f9ff;color:#0369a1;font-size:12px}
 
-/* HERO (vídeo de fundo) */
+/* HERO  */
 .hero{position:relative;min-height:78vh;overflow:hidden;background:linear-gradient(180deg,#e6f6ff,transparent)}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:saturate(1.05) contrast(1.05)}
 .hero .content{position:relative;z-index:2;display:grid;place-items:center;min-height:78vh;text-align:center;padding:0 16px}
@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
 .gmz-swiper .swiper-pagination-bullet{background:#94a3b8;opacity:.8}
 .gmz-swiper .swiper-pagination-bullet-active{background:#0ea5e9}
 
-/* TOOLBAR + GRID */
+/* TOOLBAR/GRID */
 .toolbar{display:flex;align-items:center;justify-content:space-between;margin:10px 0 18px;gap:10px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:8px 12px;border:1px solid #dbeafe;border-radius:999px;background:#f0f9ff;cursor:pointer;color:#075985}

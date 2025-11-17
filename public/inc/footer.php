@@ -1,4 +1,4 @@
-<?php /* Rodapé e scripts globais */ ?>
+<?php  ?>
 <footer class="footer">
   <div class="container">© <span id="year"></span> GoMoz — “Viaje com um toque”</div>
 </footer>

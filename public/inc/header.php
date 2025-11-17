@@ -1,7 +1,6 @@
-<?php /* Navegação fixa */ ?>
+<?php ?>
 <header class="nav">
   <div class="container wrap">
-    <!-- COLOCA O TEU LOGO EM /assets/img/destinos/logo.png OU TROCA O SRC -->
     <a class="logo" href="/"><img src="/assets/img/destinos/logo.png" alt="GoMoz" style="height:28px"> <span>GoMoz</span></a>
     <nav>
       <a href="#destinos">Destinos</a>

@@ -1,4 +1,4 @@
-/* ------------ HELPERS ------------ */
+/*HELPERS*/
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const formatMT = (n) => 'MT ' + n.toLocaleString('pt-MZ');
@@ -8,23 +8,14 @@ const bar = $("#compareBar");
 const list = $("#compareList");
 const chosen = new Map();
 
-/* ------------ DADOS (usa SÓ assets locais) -------------- */
-/*
-  COLOCA AS TUAS FOTOS em:
-    /assets/img/destinos/<nome>-1.jpg
-    /assets/img/destinos/<nome>-2.jpg
-    /assets/img/destinos/<nome>-3.jpg
-  e o vídeo geral do herói em:
-    /assets/video/banner.mp4
-*/
 const STAYS = [
   {
     id:'vilankulo-bay', nome:'Vilankulo Bay Lodge', tipo:'Lodge',
     tags:['Praia','Luxo','Piscina'], preco:14500, rating:4.8, cidade:'Vilankulo',
     fotos:[
-      '/assets/img/destinos/vilanculo.jpg', // <-- COLOCA AQUI
-      '/assets/img/destinos/vilanculo.jpg', // <-- COLOCA AQUI
-      '/assets/img/destinos/vilanculo.jpg'  // <-- COLOCA AQUI
+      '/assets/img/destinos/vilanculo.jpg', 
+      '/assets/img/destinos/vilanculo.jpg', 
+      '/assets/img/destinos/vilanculo.jpg'  
     ],
     lat:-22.01, lng:35.32,
     contacto:{tel:'+258 84 000 0000', email:'booking@vilankulobay.example', site:'#'},
@@ -39,7 +30,7 @@ const STAYS = [
 
   {
     id:'lugar-do-mar', nome:'Lugar do Mar', tipo:'Lodge',
-    tags:['Praia','Romântico'], preco:10200, rating:4.5, cidade:'Praia do Tofo',
+    tags:['Praia','Romântico'], preco:10200, rating:4.5, cidade:'Macaneta(Marracuene)',
     fotos:[
       '/assets/img/destinos/lugar.jpg',
       '/assets/img/destinos/lugar.jpg',
@@ -73,8 +64,8 @@ const STAYS = [
     ]
   },
   {
-    id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
+    id:'White Pearl Resorts', nome:'White Pearl Resorts', tipo:'Lodge',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Lagoon Coast (Maputo)',
     fotos:[
       '/assets/img/destinos/macaneta.jpg',
       '/assets/img/destinos/macaneta.jpg',
@@ -90,8 +81,93 @@ const STAYS = [
     ]
   },
   {
+    id:'Devocean Eco Adventure Lodge', nome:'Devocean Eco Adventure Lodge', tipo:'Lodge',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Ponta do Ouro (Maputo)',
+    fotos:[
+      '/assets/img/destinos/Devocean Eco Adventure Lodge.jpg',
+      '/assets/img/destinos/Devocean Eco Adventure Lodge.jpg',
+      '/assets/img/destinos/Devocean Eco Adventure Lodge.jpg'
+    ],
+    lat:-25.79, lng:32.69,
+    contacto:{tel:'+258 84 333 3333', email:'info@macaneta.example', site:'#'},
+    local:'Peninsula da Macaneta — Maputo',
+    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
+    pacotes:[
+      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
+      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
+    ]
+  },
+  {
+    id:'Golden Beach Village', nome:'Golden Beach Village', tipo:'Lodge',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Ponta Do Ouro (Maputo)',
+    fotos:[
+      '/assets/img/destinos/Golden Beach Village.jpg',
+      '/assets/img/destinos/Golden Beach Village.jpg',
+      '/assets/img/destinos/Golden Beach Village.jpg'
+    ],
+    lat:-25.79, lng:32.69,
+    contacto:{tel:'+258 84 333 3333', email:'info@GoldenBeachVillage.example', site:'#'},
+    local:'Peninsula da Macaneta — Maputo',
+    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
+    pacotes:[
+      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
+      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
+    ]
+  },
+  {
+    id:'Gala‑Gala Eco Resort', nome:'Gala‑Gala Eco Resort', tipo:'Lodge',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Ponta Do Ouro (Maputo)',
+    fotos:[
+      '/assets/img/destinos/Gala‑Gala Eco Resort.jpg',
+      '/assets/img/destinos/Gala‑Gala Eco Resort.jpg',
+      '/assets/img/destinos/Gala‑Gala Eco Resort.jpg'
+    ],
+    lat:-25.79, lng:32.69,
+    contacto:{tel:'+258 84 333 3333', email:'info@Gala‑GalaEcoResort.example', site:'#'},
+    local:'Peninsula da Macaneta — Maputo',
+    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
+    pacotes:[
+      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
+      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
+    ]
+  },
+  {
+    id:'Bilene Lodge', nome:'Bilene Lodge', tipo:'Lodge',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Bilene (Marracuene)',
+    fotos:[
+      '/assets/img/destinos/Bilene Lodge.jpg',
+      '/assets/img/destinos/Bilene Lodge.jpg',
+      '/assets/img/destinos/Bilene Lodge.jpg'
+    ],
+    lat:-25.79, lng:32.69,
+    contacto:{tel:'+258 84 333 3333', email:'info@BileneLodge.example', site:'#'},
+    local:'Peninsula da Macaneta — Maputo',
+    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
+    pacotes:[
+      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
+      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
+    ]
+  },
+  {
+    id:'San Martinho Beach Club', nome:'San Martinho Beach Club', tipo:'Lodge',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Bilene (Marracuene)',
+    fotos:[
+      '/assets/img/destinos/San Martinho Beach Club.jpg',
+      '/assets/img/destinos/San Martinho Beach Club.jpg',
+      '/assets/img/destinos/San Martinho Beach Club.jpg'
+    ],
+    lat:-25.79, lng:32.69,
+    contacto:{tel:'+258 84 333 3333', email:'info@SanMartinhoBeachClub.example', site:'#'},
+    local:'Peninsula da Macaneta — Maputo',
+    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
+    pacotes:[
+      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
+      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
+    ]
+  },
+  {
     id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Bilene (Marracuene)',
     fotos:[
       '/assets/img/destinos/macaneta.jpg',
       '/assets/img/destinos/macaneta.jpg',
@@ -107,100 +183,15 @@ const STAYS = [
     ]
   },
   {
-    id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
+    id:'Mukumbura Lodge Bilene', nome:'Mukumbura Lodge Bilene', tipo:'Lodge',
+    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Bilene (Marracuene)',
     fotos:[
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg'
+      '/assets/img/destinos/Mukumbura Lodge Bilene.jpg',
+      '/assets/img/destinos/Mukumbura Lodge Bilene.jpg',
+      '/assets/img/destinos/Mukumbura Lodge Bilene.jpg'
     ],
     lat:-25.79, lng:32.69,
-    contacto:{tel:'+258 84 333 3333', email:'info@macaneta.example', site:'#'},
-    local:'Peninsula da Macaneta — Maputo',
-    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
-    pacotes:[
-      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
-      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
-    ]
-  },
-  {
-    id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
-    fotos:[
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg'
-    ],
-    lat:-25.79, lng:32.69,
-    contacto:{tel:'+258 84 333 3333', email:'info@macaneta.example', site:'#'},
-    local:'Peninsula da Macaneta — Maputo',
-    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
-    pacotes:[
-      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
-      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
-    ]
-  },
-  {
-    id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
-    fotos:[
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg'
-    ],
-    lat:-25.79, lng:32.69,
-    contacto:{tel:'+258 84 333 3333', email:'info@macaneta.example', site:'#'},
-    local:'Peninsula da Macaneta — Maputo',
-    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
-    pacotes:[
-      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
-      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
-    ]
-  },
-  {
-    id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
-    fotos:[
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg'
-    ],
-    lat:-25.79, lng:32.69,
-    contacto:{tel:'+258 84 333 3333', email:'info@macaneta.example', site:'#'},
-    local:'Peninsula da Macaneta — Maputo',
-    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
-    pacotes:[
-      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
-      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
-    ]
-  },
-  {
-    id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
-    fotos:[
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg'
-    ],
-    lat:-25.79, lng:32.69,
-    contacto:{tel:'+258 84 333 3333', email:'info@macaneta.example', site:'#'},
-    local:'Peninsula da Macaneta — Maputo',
-    incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
-    pacotes:[
-      {nome:'Económico', noites:1, refeicoes:'PA', preco:5600, inclui:['Estacionamento']},
-      {nome:'Fim-de-semana', noites:2, refeicoes:'PA', preco:10900, inclui:['Late check-out']}
-    ]
-  },
-  {
-    id:'macaneta-escape', nome:'Macaneta Beach Escape', tipo:'Lodge',
-    tags:['Praia','Económico'], preco:5600, rating:4.1, cidade:'Macaneta (Marracuene)',
-    fotos:[
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg',
-      '/assets/img/destinos/macaneta.jpg'
-    ],
-    lat:-25.79, lng:32.69,
-    contacto:{tel:'+258 84 333 3333', email:'info@macaneta.example', site:'#'},
+    contacto:{tel:'+258 84 333 3333', email:'info@mukumbura.example', site:'#'},
     local:'Peninsula da Macaneta — Maputo',
     incluido:['Pequeno-almoço','Acesso à praia','Estacionamento','Wi-Fi'],
     pacotes:[
@@ -209,10 +200,10 @@ const STAYS = [
     ]
   },
 
-  // ...adiciona mais stays seguindo o mesmo padrão, sempre com fotos locais
+
 ];
 
-/* ------------ SWIPERS ------------ */
+/*SWIPERS */
 if (document.querySelector('.gmz-swiper')) {
   new Swiper('.gmz-swiper',{slidesPerView:1,spaceBetween:12,loop:true,centeredSlides:true,
     pagination:{el:'.gmz-swiper .swiper-pagination',clickable:true},
@@ -222,7 +213,7 @@ if (document.querySelector('.gmz-swiper')) {
   });
 }
 
-/* ------------ RENDER LIST ------------ */
+/*RENDER LIST*/
 const cardTpl = (x) => `
   <article class="card" data-id="${x.id}">
     <div class="media">
@@ -251,7 +242,7 @@ const cardTpl = (x) => `
 function renderList(arr){ grid.innerHTML = arr.map(cardTpl).join(''); attachCardEvents(); }
 renderList(STAYS);
 
-/* ------------ FILTER & ORDER ------------ */
+/*FILTER & ORDER */
 $$('.chip').forEach(c=>c.addEventListener('click',()=>{
   $$('.chip').forEach(x=>x.classList.remove('is-active')); c.classList.add('is-active');
   const f=c.dataset.filter;
@@ -265,9 +256,9 @@ $('#ordenar').addEventListener('change',e=>{
   if(e.target.value==='rating') arr.sort((a,b)=>b.rating-a.rating);
   renderList(arr);
 });
-$('#btnBuscar').addEventListener('click',()=>alert('Pesquisa (frontend): ligar ao backend em seguida.'));
 
-/* ------------ COMPARE ------------ */
+
+/* COMPARE */
 function attachCardEvents(){
   $$('[data-compare]').forEach(cb=>{
     cb.addEventListener('change',e=>{
@@ -306,7 +297,7 @@ $('#btnCompare').addEventListener('click',()=>{
   $('#compareTable').innerHTML=html; openModal('#modalCompare');
 });
 
-/* ------------ DETAILS MODAL (inclui PACOTES) ------------ */
+/* DETAILS MODAL (inclui PACOTES) */
 let gallerySwiper=null;
 function openDetails(id, jump=false){
   const x=STAYS.find(s=>s.id===id);
@@ -314,7 +305,7 @@ function openDetails(id, jump=false){
   $('#dPrice').textContent=formatMT(x.preco);
   $('#dRating').textContent=x.rating;
 
-  // FOTOS (TODAS as tuas fotos locais do item)
+  // imagens
   $('#gallerySlides').innerHTML = x.fotos.map(f=>`<div class="swiper-slide"><img src="${f}" alt=""></div>`).join('');
 
   // CONTACTOS
@@ -364,7 +355,7 @@ $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.getAtt
 function openModal(sel,onOpen){const m=$(sel);if(!m) return; m.style.display='flex';m.setAttribute('aria-hidden','false');
   m.addEventListener('click',e=>{if(e.target===m) closeModal(sel);},{once:true}); onOpen&&onOpen();}
 function closeModal(sel){const m=$(sel);if(!m) return; m.style.display='none'; m.setAttribute('aria-hidden','true');}
-$('#btnBook')?.addEventListener('click',()=>alert('Reserva (frontend): no backend iremos guardar e enviar confirmação.'));
+
 
 /* FOOTER YEAR */
 $('#year').textContent=new Date().getFullYear();
